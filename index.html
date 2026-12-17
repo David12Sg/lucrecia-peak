@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expediente Clasificado #001</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <header class="topbar">
+    <span class="tag">ARCHIVO CONFIDENCIAL // ROJO &amp; NEGRO</span>
+    <button id="soundToggle" class="btn-ghost" type="button" aria-label="Cambiar modo de alerta">
+      Alerta: Activa
+    </button>
+  </header>
+
+  <!-- LOGIN -->
+  <div id="loginModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-card card">
+      <span class="step">ACCESO RESTRINGIDO // IDENTIFÍCATE</span>
+      <h2 id="loginTitle">Abrir expediente</h2>
+      <p class="modal-text">Solo personal autorizado. Ingresa tus credenciales para ver el contenido.</p>
+
+      <form id="loginForm" autocomplete="off" novalidate>
+        <label class="field">
+          <span>Usuario</span>
+          <input id="loginUser" type="text" name="user" autocapitalize="none" autocorrect="off" spellcheck="false" />
+        </label>
+        <label class="field">
+          <span>Contraseña</span>
+          <input id="loginPass" type="password" name="pass" autocapitalize="none" autocorrect="off" spellcheck="false" />
+        </label>
+        <p id="loginError" class="login-error" role="alert" hidden>Credenciales incorrectas. Intenta de nuevo.</p>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Entrar</button>
+          <button type="button" id="loginCancel" class="btn-secondary">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- PORTADA -->
+    <section class="hero card">
+      <p class="eyebrow">DOSSIER NO OFICIAL</p>
+      <h1 id="heroTitle">Todo lo que hace increíble a [Nombre]</h1>
+      <p class="subtitle">
+        Recopilación de gustos peligrosamente buenos, series que exigen maratón, comida que resuelve cualquier día y un nivel de filtro social que pocos pasan.
+      </p>
+      <div class="hero-actions">
+        <button id="openLoginBtn" class="btn-primary" type="button">Abrir bajo tu propio riesgo</button>
+      </div>
+    </section>
+
+    <!-- TODO ESTE CONTENIDO SE CARGA AL INICIAR SESIÓN -->
+    <div id="vault" class="vault" hidden>
+
+    <!-- GUSTOS INTERACTIVOS -->
+    <section id="gustos" class="section">
+      <div class="section-head">
+        <span class="step">SECCIÓN 01 // GUSTOS</span>
+        <h2>Sus favoritos en la mira</h2>
+        <p>Toca o haz clic en cada tarjeta para girar y leer la nota del expediente.</p>
+      </div>
+
+      <div class="grid-cards">
+        <!-- SERIES -->
+        <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="badge">SERIE</span>
+              <h3>Stranger Things</h3>
+              <p>Luces parpadeando, walkie-talkies y monstruos del otro lado.</p>
+              <span class="hint">Toca para girar ↻</span>
+            </div>
+            <div class="flip-back">
+              <span class="badge">DIAGNÓSTICO</span>
+              <p>Si se va la luz y empiezan a sonar ruidos raros, no corras: revisa si hay un portal abierto antes de buscar linterna.</p>
+              <span class="hint">Toca para volver ↺</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="badge">SERIE</span>
+              <h3>El mundo oculto de Sabrina</h3>
+              <p>Brujería, estética oscura, gatos negros y drama sobrenatural.</p>
+              <span class="hint">Toca para girar ↻</span>
+            </div>
+            <div class="flip-back">
+              <span class="badge">DIAGNÓSTICO</span>
+              <p>Combina perfecto con su gusto por el rojo y el negro. Eso sí, mejor no hacer tratos raros a medianoche sin leer la letra chiquita.</p>
+              <span class="hint">Toca para volver ↺</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="badge">SERIE</span>
+              <h3>El mentalista</h3>
+              <p>Observación, psicología, deducciones afiladas y cero distracciones.</p>
+              <span class="hint">Toca para girar ↻</span>
+            </div>
+            <div class="flip-back">
+              <span class="badge">DIAGNÓSTICO</span>
+              <p>Peligro alto: si intenta leer tus microexpresiones mientras mientes sobre algo chistoso, ya perdiste antes de empezar.</p>
+              <span class="hint">Toca para volver ↺</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- COMIDA -->
+        <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="badge">COMIDA</span>
+              <h3>Ramen</h3>
+              <p>Caldo caliente, fideos perfectos y consuelo instantáneo.</p>
+              <span class="hint">Toca para girar ↻</span>
+            </div>
+            <div class="flip-back">
+              <span class="badge">DIAGNÓSTICO</span>
+              <p>Arma infalible para días pesados. Regla no escrita: si pides ramen, se come con calma y sin prisas.</p>
+              <span class="hint">Toca para volver ↺</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="badge">COMIDA</span>
+              <h3>Lasaña</h3>
+              <p>Capas de sabor, queso gratinado y contundencia total.</p>
+              <span class="hint">Toca para girar ↻</span>
+            </div>
+            <div class="flip-back">
+              <span class="badge">DIAGNÓSTICO</span>
+              <p>Una porción decente de lasaña arregla casi cualquier humor. Compartirla ya es otro nivel de confianza.</p>
+              <span class="hint">Toca para volver ↺</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="badge">COMIDA</span>
+              <h3>Pizza</h3>
+              <p>Clásico indiscutible para cualquier plan, charla o maratón.</p>
+              <span class="hint">Toca para girar ↻</span>
+            </div>
+            <div class="flip-back">
+              <span class="badge">DIAGNÓSTICO</span>
+              <p>Nunca falla. El único debate serio de la noche siempre es cuál rebanada se ve mejor.</p>
+              <span class="hint">Toca para volver ↺</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- LIBROS -->
+        <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="badge">LIBRO</span>
+              <h3>Asesinos de brujas</h3>
+              <p>Cacerías, tensión, magia y personajes con carácter.</p>
+              <span class="hint">Toca para girar ↻</span>
+            </div>
+            <div class="flip-back">
+              <span class="badge">DIAGNÓSTICO</span>
+              <p>Lectura con chispa y peligro. Ideal para quien no se conforma con historias planas.</p>
+              <span class="hint">Toca para volver ↺</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="badge">LIBRO</span>
+              <h3>Alas de sangre</h3>
+              <p>Dragones, pruebas extremas, intensidad y cero aburrimiento.</p>
+              <span class="hint">Toca para girar ↻</span>
+            </div>
+            <div class="flip-back">
+              <span class="badge">DIAGNÓSTICO</span>
+              <p>Si hay dragones y pruebas intensas de por medio, ya sabemos que le gusta lo épico.</p>
+              <span class="hint">Toca para volver ↺</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CANTANTES FAVORITAS + CANCIÓN DEL MOMENTO -->
+    <section id="musica" class="section">
+      <div class="section-head">
+        <span class="step">SECCIÓN 01B // MÚSICA</span>
+        <h2>Sus cantantes favoritas</h2>
+        <p>Las voces que mandan en su playlist, y la canción del momento.</p>
+      </div>
+
+      <div class="singers-grid">
+        <figure class="singer-card">
+          <div class="singer-photo">
+            <span class="ph">LDR</span>
+            <img src="img/Lana De rey.png" alt="Lana Del Rey" />
+          </div>
+          <figcaption>Lana Del Rey</figcaption>
+        </figure>
+
+        <figure class="singer-card">
+          <div class="singer-photo">
+            <span class="ph">OR</span>
+            <img src="img/Olivia Rodrigo.png" alt="Olivia Rodrigo" />
+          </div>
+          <figcaption>Olivia Rodrigo</figcaption>
+        </figure>
+
+        <figure class="singer-card">
+          <div class="singer-photo">
+            <span class="ph">SC</span>
+            <img src="img/Sabrina Carpenter.png" alt="Sabrina Carpenter" />
+          </div>
+          <figcaption>Sabrina Carpenter</figcaption>
+        </figure>
+      </div>
+
+      <div class="song-card card">
+        <span class="badge">CANCIÓN DEL MOMENTO</span>
+        <h3 class="song-title">Let the Light In</h3>
+        <p class="song-artist">Lana Del Rey (feat. Father John Misty)</p>
+
+        <div class="song-player">
+          <iframe src="https://youtu.be/WJlQ4jt5Fz4" title="Let the Light In - Lana Del Rey" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+
+        <p class="song-links">
+          ¿No carga? <a href="https://youtu.be/WJlQ4jt5Fz4" target="_blank" rel="noopener">Ábrela en YouTube</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- COSAS QUE ODIA -->
+    <section id="odia" class="section card">
+      <div class="section-head">
+        <span class="step">SECCIÓN 01C // COSAS QUE ODIA</span>
+        <h2>Cosas que odia</h2>
+        <p>Lista corta, pero muy firme. Atrévete a abrirla.</p>
+      </div>
+
+      <div class="hate-stage">
+        <figure id="hateIntro" class="hate-fig">
+          <div class="photo-slot">
+            <span>Foto de ella aquí</span>
+            <img src="img/foto de ella aqui.png" alt="Lucrecia" />
+          </div>
+          <figcaption>Cosas que odia…</figcaption>
+        </figure>
+
+        <figure id="hateReveal" class="hate-fig reveal" hidden>
+          <div class="photo-slot">
+            <span>Foto de la hermana aquí</span>
+            <img src="img/Foto de la hermana aquí.png" alt="La hermana" />
+          </div>
+          <figcaption>Odia a la Rome</figcaption>
+        </figure>
+      </div>
+
+      <div class="hate-actions">
+        <button id="hateBtn" class="btn-primary" type="button" aria-expanded="false">Darle clic</button>
+      </div>
+    </section>
+
+    <!-- ALTURA -->
+    <section id="altura" class="section card">
+      <div class="section-head">
+        <span class="step">SECCIÓN 02 // MEDICIÓN OFICIAL</span>
+        <h2>Comparador de estatura</h2>
+        <p>Ella mide <strong>1.64 m</strong>. Yo mido <strong>1.78 m</strong>… pero seamos honestos, redondeamos a <strong>1.80 m</strong>.</p>
+      </div>
+
+      <div class="height-stage">
+        <div class="person-col">
+          <div class="bar-wrap">
+            <div class="height-bar bar-her" style="height: 82%;">1.64m</div>
+          </div>
+          <span class="person-label">Ella</span>
+        </div>
+
+        <div class="person-col">
+          <div class="bar-wrap">
+            <div id="myHeightBar" class="height-bar bar-me" style="height: 89%;">1.78m</div>
+          </div>
+          <span id="myHeightLabel" class="person-label">Yo (real)</span>
+        </div>
+      </div>
+
+      <div class="height-controls">
+        <button id="boostHeightBtn" class="btn-primary" type="button">
+          Activar +2 cm de confianza (1.80 m)
+        </button>
+        <p id="heightNote" class="note-box">
+          Diferencia actual: +14 cm. Legalmente verificable con cinta métrica.
+        </p>
+      </div>
+    </section>
+
+    <!-- FLORISTERÍA VIRTUAL: SNORLAX FLOTANDO + 2 RAMOS A IZQUIERDA Y DERECHA -->
+    <section id="floristeria" class="section card">
+      <div class="section-head">
+        <span class="step">SECCIÓN 03 // FLORISTERÍA VIRTUAL (100% SVG/CSS)</span>
+        <h2>Snorlax flotando &amp; sus dos ramos</h2>
+        <p>
+          Gerberas rojas a la izquierda, tulipanes rojos a la derecha y Snorlax flotando libre al centro sin que le tapen nada. Toca cualquiera para leer su nota.
+        </p>
+      </div>
+
+      <div class="scene-box">
+        <svg id="nightScene" viewBox="0 0 900 440" width="100%" role="img" aria-label="Campo nocturno con luna carmesí y estrellas en movimiento, Snorlax flotando al centro, un ramo de gerberas rojas a su izquierda y un ramo de tulipanes rojos a su derecha">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#070709" />
+              <stop offset="65%" stop-color="#14070a" />
+              <stop offset="100%" stop-color="#22090e" />
+            </linearGradient>
+            <radialGradient id="crimsonGlow" cx="50%" cy="48%" r="45%">
+              <stop offset="0%" stop-color="#dc2626" stop-opacity="0.26" />
+              <stop offset="100%" stop-color="#dc2626" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="paperBlack" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2a2a31" />
+              <stop offset="100%" stop-color="#0b0b0e" />
+            </linearGradient>
+            <linearGradient id="ribbonRed" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ef4444" />
+              <stop offset="100%" stop-color="#991b1b" />
+            </linearGradient>
+            <linearGradient id="tulipRed" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f05252" />
+              <stop offset="100%" stop-color="#b91c1c" />
+            </linearGradient>
+            <linearGradient id="leafGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22c55e" />
+              <stop offset="100%" stop-color="#14532d" />
+            </linearGradient>
+
+            <linearGradient id="crescentGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fecaca" />
+              <stop offset="45%" stop-color="#ef4444" />
+              <stop offset="100%" stop-color="#7f1d1d" />
+            </linearGradient>
+            <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ef4444" stop-opacity="0.5" />
+              <stop offset="40%" stop-color="#dc2626" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#dc2626" stop-opacity="0" />
+            </radialGradient>
+            <mask id="crescentMask">
+              <rect x="700" y="40" width="120" height="120" fill="#ffffff" />
+              <circle cx="774" cy="86" r="27" fill="#000000" />
+            </mask>
+            <linearGradient id="shootGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+
+            <radialGradient id="snorBody" cx="35%" cy="28%" r="85%">
+              <stop offset="0%" stop-color="#4f8b96" />
+              <stop offset="55%" stop-color="#2f6068" />
+              <stop offset="100%" stop-color="#1f434a" />
+            </radialGradient>
+            <radialGradient id="snorBelly" cx="50%" cy="35%" r="75%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="70%" stop-color="#eef1f1" />
+              <stop offset="100%" stop-color="#cfd8d8" />
+            </radialGradient>
+
+            <g id="gerbera">
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(0.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(18.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(36.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(54.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(72.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(90.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(108.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(126.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(144.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(162.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(180.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(198.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(216.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(234.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(252.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(270.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(288.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(306.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(324.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-16" rx="3.4" ry="11" transform="rotate(342.0)" fill="#c81e2b" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(11.0)" fill="#ef4444" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(33.5)" fill="#ef4444" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(56.0)" fill="#ef4444" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(78.5)" fill="#ef4444" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(101.0)" fill="#ef4444" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(123.5)" fill="#ef4444" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(146.0)" fill="#ef4444" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(168.5)" fill="#ef4444" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(191.0)" fill="#ef4444" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(213.5)" fill="#ef4444" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(236.0)" fill="#ef4444" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(258.5)" fill="#ef4444" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(281.0)" fill="#ef4444" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(303.5)" fill="#ef4444" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(326.0)" fill="#ef4444" />
+<ellipse cx="0" cy="-12" rx="3" ry="8" transform="rotate(348.5)" fill="#ef4444" />
+<circle r="8" fill="#3b0a0e" /><circle r="5" fill="#7f1d1d" /><circle r="2.2" fill="#1a0508" />
+</g>
+            <g id="tulip">
+              <path d="M-14 4 C-18 -12 -16 -28 -12 -36 L-4 -22 L0 -40 L4 -22 L12 -36 C16 -28 18 -12 14 4 C8 10 -8 10 -14 4 Z" fill="url(#tulipRed)" stroke="#7f1d1d" stroke-width="1" stroke-linejoin="round" />
+              <path d="M-4 -22 C-6 -12 -6 -2 -4 8" fill="none" stroke="#7f1d1d" stroke-opacity="0.55" stroke-width="1.5" />
+              <path d="M4 -22 C6 -12 6 -2 4 8" fill="none" stroke="#7f1d1d" stroke-opacity="0.55" stroke-width="1.5" />
+              <path d="M-10 -8 C-11 -16 -10 -24 -8 -30" fill="none" stroke="#fecaca" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" />
+            </g>
+            <path id="leaf" d="M0 0 C-10 -14 -12 -40 -4 -66 C8 -44 10 -18 0 0 Z" fill="url(#leafGrad)" />
+          </defs>
+
+          <!-- Cielo y atmósfera -->
+          <rect width="900" height="440" fill="url(#skyGrad)" />
+          <circle cx="450" cy="210" r="220" fill="url(#crimsonGlow)" />
+
+          <!-- Estrellas (titilan y se desplazan despacio) -->
+          <g class="stars-a">
+            <circle class="star" cx="517" cy="16" r="0.9" fill="#fecaca" style="--d:2.8s;animation-delay:-4.8s" />
+            <circle class="star" cx="122" cy="73" r="2.0" fill="#fca5a5" style="--d:3.7s;animation-delay:-2.6s" />
+            <circle class="star" cx="687" cy="40" r="1.9" fill="#ffffff" style="--d:4.8s;animation-delay:-4.3s" />
+            <circle class="star" cx="392" cy="249" r="1.1" fill="#fecaca" style="--d:3.9s;animation-delay:-1.8s" />
+            <circle class="star" cx="312" cy="236" r="1.6" fill="#fecaca" style="--d:3.2s;animation-delay:-1.6s" />
+            <circle class="star" cx="706" cy="165" r="1.9" fill="#ffffff" style="--d:3.2s;animation-delay:-2.4s" />
+            <circle class="star" cx="89" cy="158" r="2.2" fill="#fca5a5" style="--d:2.3s;animation-delay:-3.7s" />
+            <circle class="star" cx="382" cy="27" r="2.2" fill="#fecaca" style="--d:2.3s;animation-delay:-2.5s" />
+            <circle class="star" cx="132" cy="190" r="2.2" fill="#ffffff" style="--d:4.3s;animation-delay:-3.9s" />
+            <circle class="star" cx="165" cy="103" r="0.9" fill="#fecaca" style="--d:3.6s;animation-delay:-0.7s" />
+            <circle class="star" cx="859" cy="123" r="1.5" fill="#fca5a5" style="--d:4.6s;animation-delay:-2.4s" />
+            <circle class="star" cx="424" cy="231" r="1.0" fill="#fecaca" style="--d:4.9s;animation-delay:-2.7s" />
+            <circle class="star" cx="559" cy="134" r="1.3" fill="#fca5a5" style="--d:2.5s;animation-delay:-1.4s" />
+            <circle class="star" cx="74" cy="205" r="1.3" fill="#fca5a5" style="--d:4.1s;animation-delay:-0.2s" />
+            <circle class="star" cx="332" cy="183" r="1.2" fill="#fca5a5" style="--d:3.8s;animation-delay:-3.8s" />
+            <circle class="star" cx="173" cy="219" r="1.5" fill="#fca5a5" style="--d:4.8s;animation-delay:-1.6s" />
+            <circle class="star" cx="418" cy="210" r="1.8" fill="#fca5a5" style="--d:4.8s;animation-delay:-1.7s" />
+            <circle class="star" cx="654" cy="213" r="1.3" fill="#fff1f2" style="--d:5.0s;animation-delay:-4.3s" />
+            <circle class="star" cx="859" cy="244" r="1.6" fill="#fca5a5" style="--d:3.9s;animation-delay:-0.8s" />
+            <circle class="star" cx="614" cy="187" r="1.9" fill="#fff1f2" style="--d:2.8s;animation-delay:-3.9s" />
+            <circle class="star" cx="280" cy="147" r="2.1" fill="#fecaca" style="--d:3.1s;animation-delay:-5.0s" />
+            <circle class="star" cx="157" cy="120" r="1.8" fill="#ffffff" style="--d:2.9s;animation-delay:-3.4s" />
+            <circle class="star" cx="868" cy="250" r="1.0" fill="#fecaca" style="--d:5.1s;animation-delay:-0.6s" />
+            <circle class="star" cx="435" cy="146" r="1.4" fill="#ffffff" style="--d:3.4s;animation-delay:-3.3s" />
+          </g>
+          <g class="stars-b">
+            <circle class="star" cx="527" cy="71" r="2.2" fill="#fca5a5" style="--d:2.2s;animation-delay:-2.0s" />
+            <circle class="star" cx="756" cy="222" r="1.8" fill="#fca5a5" style="--d:4.0s;animation-delay:-4.8s" />
+            <circle class="star" cx="101" cy="145" r="1.3" fill="#fecaca" style="--d:4.1s;animation-delay:-4.8s" />
+            <circle class="star" cx="380" cy="209" r="1.8" fill="#fff1f2" style="--d:3.4s;animation-delay:-0.7s" />
+            <circle class="star" cx="504" cy="244" r="2.3" fill="#ffffff" style="--d:4.2s;animation-delay:-1.8s" />
+            <circle class="star" cx="348" cy="92" r="2.2" fill="#fff1f2" style="--d:4.0s;animation-delay:-1.6s" />
+            <circle class="star" cx="389" cy="249" r="1.5" fill="#fff1f2" style="--d:3.8s;animation-delay:-3.5s" />
+            <circle class="star" cx="846" cy="234" r="1.7" fill="#fff1f2" style="--d:3.1s;animation-delay:-4.9s" />
+            <circle class="star" cx="235" cy="18" r="2.2" fill="#fecaca" style="--d:3.2s;animation-delay:-4.6s" />
+            <circle class="star" cx="430" cy="43" r="1.7" fill="#fecaca" style="--d:3.7s;animation-delay:-1.5s" />
+            <circle class="star" cx="478" cy="79" r="2.2" fill="#fca5a5" style="--d:4.8s;animation-delay:-1.2s" />
+            <circle class="star" cx="745" cy="187" r="1.2" fill="#ffffff" style="--d:3.8s;animation-delay:-5.0s" />
+            <circle class="star" cx="33" cy="44" r="1.2" fill="#ffffff" style="--d:4.5s;animation-delay:-3.1s" />
+            <circle class="star" cx="419" cy="101" r="1.9" fill="#fca5a5" style="--d:4.1s;animation-delay:-0.2s" />
+            <circle class="star" cx="495" cy="179" r="1.0" fill="#fff1f2" style="--d:4.5s;animation-delay:-1.0s" />
+            <circle class="star" cx="515" cy="184" r="1.7" fill="#fff1f2" style="--d:3.8s;animation-delay:-4.6s" />
+            <circle class="star" cx="429" cy="178" r="1.9" fill="#ffffff" style="--d:5.2s;animation-delay:-2.3s" />
+            <circle class="star" cx="281" cy="14" r="2.0" fill="#fff1f2" style="--d:4.1s;animation-delay:-3.2s" />
+            <circle class="star" cx="431" cy="146" r="1.5" fill="#ffffff" style="--d:3.3s;animation-delay:-0.8s" />
+            <circle class="star" cx="78" cy="69" r="2.0" fill="#ffffff" style="--d:4.8s;animation-delay:-3.3s" />
+            <circle class="star" cx="306" cy="117" r="0.9" fill="#ffffff" style="--d:3.5s;animation-delay:-2.4s" />
+            <circle class="star" cx="575" cy="243" r="1.9" fill="#fff1f2" style="--d:2.6s;animation-delay:-1.5s" />
+          </g>
+
+          <!-- Luna carmesí -->
+          <g class="moon-drift">
+            <circle class="moon-halo" cx="760" cy="96" r="84" fill="url(#moonHalo)" />
+            <circle cx="760" cy="96" r="32" fill="#2a0a0e" opacity="0.6" />
+            <circle cx="760" cy="96" r="32" fill="none" stroke="#ef4444" stroke-opacity="0.3" stroke-width="1" />
+            <g mask="url(#crescentMask)">
+              <circle cx="760" cy="96" r="32" fill="url(#crescentGrad)" />
+              <g fill="#7f1d1d" opacity="0.45">
+                <circle cx="745" cy="104" r="3.6" />
+                <circle cx="752" cy="117" r="2.6" />
+                <circle cx="741" cy="91" r="2.2" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Estrellas fugaces -->
+          <g transform="translate(640,52)">
+            <g class="shooting">
+              <line x1="0" y1="0" x2="70" y2="-35" stroke="url(#shootGrad)" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="0" cy="0" r="2.2" fill="#ffffff" />
+            </g>
+          </g>
+          <g transform="translate(380,30)">
+            <g class="shooting s2">
+              <line x1="0" y1="0" x2="70" y2="-35" stroke="url(#shootGrad)" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="0" cy="0" r="2.2" fill="#ffffff" />
+            </g>
+          </g>
+
+          <!-- Campo / colinas -->
+          <path d="M0 330 Q220 285 460 325 T900 305 L900 440 L0 440 Z" fill="#12080b" />
+          <path d="M0 356 Q270 325 520 358 T900 342 L900 440 L0 440 Z" fill="#090608" />
+
+          <!-- Chispas rojas flotando -->
+          <g>
+            <circle class="ember" cx="667" cy="332" r="2.2" fill="#f87171" style="--dx:13px;animation-duration:7s;animation-delay:-7s" />
+            <circle class="ember" cx="824" cy="331" r="2.1" fill="#f87171" style="--dx:-10px;animation-duration:7s;animation-delay:-5s" />
+            <circle class="ember" cx="510" cy="331" r="1.7" fill="#f87171" style="--dx:-14px;animation-duration:11s;animation-delay:-3s" />
+            <circle class="ember" cx="43" cy="327" r="1.8" fill="#f87171" style="--dx:-9px;animation-duration:13s;animation-delay:-6s" />
+            <circle class="ember" cx="193" cy="309" r="1.4" fill="#f87171" style="--dx:19px;animation-duration:10s;animation-delay:-2s" />
+            <circle class="ember" cx="165" cy="300" r="2.6" fill="#f87171" style="--dx:-20px;animation-duration:8s;animation-delay:-3s" />
+            <circle class="ember" cx="199" cy="321" r="1.6" fill="#f87171" style="--dx:-8px;animation-duration:11s;animation-delay:-3s" />
+            <circle class="ember" cx="216" cy="388" r="1.5" fill="#f87171" style="--dx:4px;animation-duration:9s;animation-delay:-0s" />
+            <circle class="ember" cx="399" cy="353" r="1.4" fill="#f87171" style="--dx:-11px;animation-duration:9s;animation-delay:-1s" />
+            <circle class="ember" cx="369" cy="338" r="2.3" fill="#f87171" style="--dx:17px;animation-duration:7s;animation-delay:-9s" />
+            <circle class="ember" cx="724" cy="390" r="1.7" fill="#f87171" style="--dx:-1px;animation-duration:9s;animation-delay:-4s" />
+            <circle class="ember" cx="522" cy="389" r="1.6" fill="#f87171" style="--dx:10px;animation-duration:10s;animation-delay:-2s" />
+            <circle class="ember" cx="88" cy="332" r="2.6" fill="#f87171" style="--dx:-19px;animation-duration:12s;animation-delay:-5s" />
+            <circle class="ember" cx="443" cy="302" r="2.0" fill="#f87171" style="--dx:6px;animation-duration:9s;animation-delay:-6s" />
+          </g>
+
+          <!-- RAMO IZQUIERDO: GERBERAS ROJAS -->
+          <g transform="translate(185,214) scale(1.25)">
+            <g id="gerberasBouquet" class="interactive-svg bouquet-sway" tabindex="0" role="button" aria-label="Ramo de gerberas rojas a la izquierda de Snorlax">
+              <ellipse cx="0" cy="17" rx="60" ry="11" fill="#17171c" stroke="#ef4444" stroke-opacity="0.25" />
+              <path d="M0 90 Q0.0 29.0 0 -32" fill="none" stroke="#166534" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M0 90 Q-11.9 38.0 -34 -14" fill="none" stroke="#166534" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M0 90 Q11.9 38.0 34 -14" fill="none" stroke="#166534" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M0 90 Q-21.0 52.0 -60 14" fill="none" stroke="#166534" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M0 90 Q21.0 52.0 60 14" fill="none" stroke="#166534" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M0 90 Q0.0 49.0 0 8" fill="none" stroke="#166534" stroke-width="3.2" stroke-linecap="round" />
+              <use href="#leaf" transform="translate(-36,26) rotate(-62) scale(1.0)" />
+              <use href="#leaf" transform="translate(36,26) rotate(62) scale(1.0)" />
+              <use href="#leaf" transform="translate(-16,24) rotate(-30) scale(1.05)" />
+              <use href="#leaf" transform="translate(16,24) rotate(30) scale(1.05)" />
+              <use href="#gerbera" transform="translate(0,-40) scale(1.0)" />
+              <use href="#gerbera" transform="translate(-34,-22) scale(0.95)" />
+              <use href="#gerbera" transform="translate(34,-22) scale(0.95)" />
+              <use href="#gerbera" transform="translate(-60,6) scale(0.8)" />
+              <use href="#gerbera" transform="translate(60,6) scale(0.8)" />
+              <use href="#gerbera" transform="translate(0,0) scale(0.92)" />
+              <path d="M-60 17 Q0 36 60 17 L10 114 L-10 114 Z" fill="url(#paperBlack)" stroke="#ef4444" stroke-opacity="0.3" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M-30 28 L-6 108" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2" />
+              <path d="M30 28 L6 108" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2" />
+              <g transform="translate(0,92)">
+                <path d="M-3 3 L-16 32 L-7 28 L-3 37 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1" />
+                <path d="M3 3 L16 32 L7 28 L3 37 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1" />
+                <path d="M0 0 C-20 -20 -38 -8 -32 8 C-27 20 -10 10 0 0 Z" fill="url(#ribbonRed)" stroke="#7f1d1d" stroke-width="1.2" />
+                <path d="M0 0 C20 -20 38 -8 32 8 C27 20 10 10 0 0 Z" fill="url(#ribbonRed)" stroke="#7f1d1d" stroke-width="1.2" />
+                <circle cx="0" cy="2" r="6" fill="#ef4444" stroke="#7f1d1d" stroke-width="1" />
+              </g>
+            </g>
+          </g>
+
+          <!-- RAMO DERECHO: TULIPANES ROJOS -->
+          <g transform="translate(715,214) scale(1.25)">
+            <g id="tulipsBouquet" class="interactive-svg bouquet-sway delay" tabindex="0" role="button" aria-label="Ramo de tulipanes rojos a la derecha de Snorlax">
+              <ellipse cx="0" cy="17" rx="60" ry="11" fill="#17171c" stroke="#ef4444" stroke-opacity="0.25" />
+              <use href="#leaf" transform="translate(-10,26) rotate(-64) scale(1.35)" />
+              <use href="#leaf" transform="translate(10,26) rotate(64) scale(1.35)" />
+              <use href="#leaf" transform="translate(-5,24) rotate(-38) scale(1.5)" />
+              <use href="#leaf" transform="translate(5,24) rotate(38) scale(1.5)" />
+              <path d="M0 90 Q0.0 41.0 0 -8" fill="none" stroke="#166534" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M0 90 Q-8.4 45.0 -24 0" fill="none" stroke="#166534" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M0 90 Q8.4 45.0 24 0" fill="none" stroke="#166534" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M0 90 Q-16.8 50.0 -48 10" fill="none" stroke="#166534" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M0 90 Q16.8 50.0 48 10" fill="none" stroke="#166534" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M0 90 Q-3.5 51.0 -10 12" fill="none" stroke="#166534" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M0 90 Q4.2 51.0 12 12" fill="none" stroke="#166534" stroke-width="3.2" stroke-linecap="round" />
+              <use href="#tulip" transform="translate(0,-8) rotate(0) scale(1.3)" />
+              <use href="#tulip" transform="translate(-24,0) rotate(-12) scale(1.2)" />
+              <use href="#tulip" transform="translate(24,0) rotate(12) scale(1.2)" />
+              <use href="#tulip" transform="translate(-48,10) rotate(-24) scale(1.08)" />
+              <use href="#tulip" transform="translate(48,10) rotate(24) scale(1.08)" />
+              <use href="#tulip" transform="translate(-10,12) rotate(-4) scale(1.05)" />
+              <use href="#tulip" transform="translate(12,12) rotate(5) scale(1.05)" />
+              <path d="M-60 17 Q0 36 60 17 L10 114 L-10 114 Z" fill="url(#paperBlack)" stroke="#ef4444" stroke-opacity="0.3" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M-30 28 L-6 108" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2" />
+              <path d="M30 28 L6 108" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2" />
+              <g transform="translate(0,92)">
+                <path d="M-3 3 L-16 32 L-7 28 L-3 37 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1" />
+                <path d="M3 3 L16 32 L7 28 L3 37 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1" />
+                <path d="M0 0 C-20 -20 -38 -8 -32 8 C-27 20 -10 10 0 0 Z" fill="url(#ribbonRed)" stroke="#7f1d1d" stroke-width="1.2" />
+                <path d="M0 0 C20 -20 38 -8 32 8 C27 20 10 10 0 0 Z" fill="url(#ribbonRed)" stroke="#7f1d1d" stroke-width="1.2" />
+                <circle cx="0" cy="2" r="6" fill="#ef4444" stroke="#7f1d1d" stroke-width="1" />
+              </g>
+            </g>
+          </g>
+
+          <!-- SNORLAX AL CENTRO (flota y respira) -->
+          <g transform="translate(450,205) scale(0.85)">
+            <ellipse class="shadow-pulse" cx="0" cy="196" rx="135" ry="14" fill="#000000" opacity="0.55" />
+
+            <g id="snorlaxGroup" class="interactive-svg snorlax-float" tabindex="0" role="button" aria-label="Snorlax flotando">
+              <g class="snorlax-breathe">
+                <!-- Orejas -->
+                <polygon points="-68,-118 -82,-158 -36,-134" fill="#2a5a62" stroke="#173238" stroke-width="3" stroke-linejoin="round" />
+                <polygon points="68,-118 82,-158 36,-134" fill="#2a5a62" stroke="#173238" stroke-width="3" stroke-linejoin="round" />
+
+                <!-- Pies -->
+                <ellipse cx="-66" cy="152" rx="46" ry="28" fill="url(#snorBelly)" stroke="#173238" stroke-opacity="0.6" stroke-width="3" />
+                <ellipse cx="66" cy="152" rx="46" ry="28" fill="url(#snorBelly)" stroke="#173238" stroke-opacity="0.6" stroke-width="3" />
+                <g stroke="#9fb0b0" stroke-width="2.5" stroke-linecap="round" fill="none">
+                  <path d="M-84 138 L-84 150" />
+                  <path d="M-66 135 L-66 148" />
+                  <path d="M-48 138 L-48 150" />
+                  <path d="M48 138 L48 150" />
+                  <path d="M66 135 L66 148" />
+                  <path d="M84 138 L84 150" />
+                </g>
+
+                <!-- Cuerpo -->
+                <ellipse cx="0" cy="38" rx="128" ry="122" fill="url(#snorBody)" stroke="#173238" stroke-width="3" />
+                <ellipse cx="-54" cy="-18" rx="44" ry="20" fill="#ffffff" opacity="0.1" transform="rotate(-25 -54 -18)" />
+
+                <!-- Panza -->
+                <ellipse cx="0" cy="62" rx="88" ry="84" fill="url(#snorBelly)" stroke="#173238" stroke-opacity="0.45" stroke-width="2.5" />
+
+                <!-- Brazos -->
+                <ellipse cx="-124" cy="52" rx="24" ry="44" transform="rotate(14 -124 52)" fill="url(#snorBody)" stroke="#173238" stroke-width="3" />
+                <ellipse cx="124" cy="52" rx="24" ry="44" transform="rotate(-14 124 52)" fill="url(#snorBody)" stroke="#173238" stroke-width="3" />
+                <ellipse cx="-136" cy="92" rx="15" ry="11" fill="url(#snorBelly)" stroke="#173238" stroke-opacity="0.6" stroke-width="2.5" />
+                <ellipse cx="136" cy="92" rx="15" ry="11" fill="url(#snorBelly)" stroke="#173238" stroke-opacity="0.6" stroke-width="2.5" />
+
+                <!-- Cabeza -->
+                <ellipse cx="0" cy="-70" rx="94" ry="68" fill="url(#snorBody)" stroke="#173238" stroke-width="3" />
+                <ellipse cx="-38" cy="-112" rx="28" ry="11" fill="#ffffff" opacity="0.14" transform="rotate(-18 -38 -112)" />
+
+                <!-- Cara blanca -->
+                <ellipse cx="0" cy="-58" rx="68" ry="42" fill="url(#snorBelly)" stroke="#173238" stroke-opacity="0.45" stroke-width="2.5" />
+
+                <!-- Ojos felices y sonrisa -->
+                <path d="M-42 -60 Q-31 -72 -20 -60" fill="none" stroke="#173238" stroke-width="4" stroke-linecap="round" />
+                <path d="M20 -60 Q31 -72 42 -60" fill="none" stroke="#173238" stroke-width="4" stroke-linecap="round" />
+                <path d="M-12 -42 Q0 -33 12 -42" fill="none" stroke="#173238" stroke-width="3.5" stroke-linecap="round" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="scene-buttons">
+        <button class="btn-secondary" data-note="snorlax" type="button">😴 Nota de Snorlax</button>
+        <button class="btn-secondary" data-note="gerberas" type="button">🌺 Nota Gerberas</button>
+        <button class="btn-secondary" data-note="tulipanes" type="button">🌷 Nota Tulipanes</button>
+      </div>
+
+      <div id="sceneNoteBox" class="note-box" hidden></div>
+    </section>
+
+    <!-- GALERÍA POLAROID -->
+    <section id="fotos" class="section">
+      <div class="section-head">
+        <span class="step">SECCIÓN 04 // ARCHIVO VISUAL</span>
+        <h2>Galería Polaroid</h2>
+        <p>Aquí van tus fotos cuando las quieras poner.</p>
+      </div>
+
+      <div class="polaroid-grid">
+        <figure class="polaroid tilt-left">
+          <div class="photo-slot">
+            <span>Foto 01 aquí</span>
+            <img src="img/foto 1.png" alt="Foto 1" />
+          </div>
+          <figcaption>Evidencia #1: vibra impecable.</figcaption>
+        </figure>
+
+        <figure class="polaroid tilt-right">
+          <div class="photo-slot">
+            <span>Foto 02 aquí</span>
+            <img src="img/foto 2.png" alt="Foto 2" />
+          </div>
+          <figcaption>Evidencia #2: cero fallas.</figcaption>
+        </figure>
+
+        <figure class="polaroid tilt-left">
+          <div class="photo-slot">
+            <span>Foto 03 aquí</span>
+            <img src="img/foto 3.png" alt="Foto 3" />
+          </div>
+          <figcaption>Evidencia #3: nivel legendario.</figcaption>
+        </figure>
+
+        <figure class="polaroid tilt-right">
+          <div class="photo-slot">
+            <span>Foto 04 aquí</span>
+            <img src="img/foto 4.png" alt="Foto 4" />
+          </div>
+          <figcaption>Evidencia #4: caso cerrado.</figcaption>
+        </figure>
+
+        <figure class="polaroid tilt-left">
+          <div class="photo-slot">
+            <span>Foto 05 aquí</span>
+            <img src="img/foto 5.png" alt="Foto 5" />
+          </div>
+          <figcaption>Evidencia #5: sin comentarios.</figcaption>
+        </figure>
+
+        <figure class="polaroid tilt-right">
+          <div class="photo-slot">
+            <span>Foto 06 aquí</span>
+            <img src="img/foto 6.png" alt="Foto 6" />
+          </div>
+          <figcaption>Evidencia #6: prueba irrefutable.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CIERRE FINAL -->
+    <section id="cierre" class="section card finale">
+      <span class="step">CONCLUSIÓN DEL EXPEDIENTE</span>
+      <h2>Logro desbloqueado: Sobrevivir al filtro VIP</h2>
+      <p class="finale-copy">
+        Sé perfectamente que no le hablas a cualquiera y que tu paciencia con la gente está en nivel mínimo… así que el hecho de que me sigas respondiendo básicamente me convierte en una leyenda. Gracias por dejarme pasar, promete que no me voy a arrepentir (ni tú tampoco).
+      </p>
+      <button id="confettiBtn" class="btn-primary" type="button">
+        Celebrar logro VIP 🎉
+      </button>
+    </section>
+
+    </div><!-- /vault -->
+
+    <!-- FIRMA (esquina) -->
+    <div class="corner-signature" aria-label="Firma: David_Sg">David_Sg</div>
+  </main>
+
+  <script src="js/scrip.js"></script>
+</body>
+</html>
